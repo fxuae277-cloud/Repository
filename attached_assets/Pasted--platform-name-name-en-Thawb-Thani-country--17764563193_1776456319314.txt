@@ -1,0 +1,1168 @@
+{
+  "platform": {
+    "name": "ثوب ثانٍ",
+    "name_en": "Thawb Thani",
+    "country": "سلطنة عُمان",
+    "currency": "OMR",
+    "currency_symbol": "ر.ع",
+    "language": "ar",
+    "direction": "rtl",
+    "version": "1.0.0",
+    "created_at": "2026-01-01",
+    "contact": {
+      "email": "info@thawbthani.om",
+      "phone": "+968-9xxxxxxx",
+      "website": "https://thawbthani.om"
+    },
+    "legal": {
+      "commercial_register": "CR-XXXXXX",
+      "e_commerce_license": "EC-XXXXXX",
+      "maarouf_certificate": "MK-XXXXXX",
+      "terms_version": "1.0",
+      "terms_last_updated": "2026-01-01"
+    }
+  },
+
+  "commission": {
+    "description": "العمولة الثابتة التي تأخذها المنصة عن كل قطعة مباعة",
+    "amount": 4.000,
+    "currency": "OMR",
+    "type": "fixed_per_item",
+    "who_pays": "يُخصم من مبلغ البائع عند البيع",
+    "breakdown": {
+      "total_commission": 4.000,
+      "covers": [
+        "غسيل احترافي",
+        "تغليف أنيق",
+        "تبخير وتعطير",
+        "تصوير احترافي",
+        "شحن للمشتري",
+        "فحص وتدقيق الجودة",
+        "تشغيل المنصة"
+      ]
+    },
+    "seller_premium": {
+      "description": "عمولة مخفضة لمشتركي الباقة الذهبية",
+      "amount": 3.500,
+      "condition": "اشتراك شهري 3 ريال في الباقة الذهبية"
+    },
+    "bulk_service": {
+      "description": "عمولة للبائعين الذين يرسلون كل ملابسهم دفعة واحدة",
+      "amount": 6.000,
+      "reason": "المنصة تستلم القطع بدلاً من البائع"
+    }
+  },
+
+  "costs_per_item": {
+    "description": "تكاليف المعالجة لكل قطعة (على حساب المنصة من العمولة)",
+    "washing": {
+      "name": "الغسيل الاحترافي",
+      "cost": 0.500,
+      "provider": "مغسلة شريك",
+      "process": "غسيل + تجفيف + كي"
+    },
+    "packaging": {
+      "name": "التغليف والتبخير",
+      "cost": 0.500,
+      "includes": [
+        "تغليف بولي إيثيلين شفاف",
+        "تبخيرة معطرة",
+        "ملصق المنصة",
+        "بطاقة تعريف بالقطعة"
+      ]
+    },
+    "shipping": {
+      "name": "شحن للمشتري",
+      "cost": 1.500,
+      "provider": "شركة شحن شريكة",
+      "coverage": "جميع محافظات عُمان",
+      "delivery_time": "2-5 أيام عمل"
+    },
+    "photography": {
+      "name": "التصوير الاحترافي",
+      "cost": 0.300,
+      "includes": [
+        "3 صور على الأقل لكل قطعة",
+        "خلفية احترافية",
+        "إضاءة مناسبة"
+      ]
+    },
+    "quality_check": {
+      "name": "فحص وتدقيق الجودة",
+      "cost": 0.000,
+      "description": "يدخل ضمن تكاليف التشغيل العامة"
+    },
+    "total_cost": 2.800,
+    "net_profit": 1.200,
+    "profit_margin": "30%"
+  },
+
+  "item_lifecycle": {
+    "description": "دورة حياة كل قطعة على المنصة",
+    "steps": [
+      {
+        "step": 1,
+        "status": "received",
+        "status_ar": "مستلمة من البائع",
+        "icon": "📦",
+        "description": "البائع يشحن القطعة للمنصة (على حسابه)",
+        "responsible": "البائع",
+        "cost_to_platform": 0
+      },
+      {
+        "step": 2,
+        "status": "inspecting",
+        "status_ar": "قيد الفحص والتدقيق",
+        "icon": "🔍",
+        "description": "فحص الجودة والتأكد من ملاءمتها للبيع",
+        "responsible": "فريق الجودة",
+        "cost_to_platform": 0
+      },
+      {
+        "step": 3,
+        "status": "washing",
+        "status_ar": "قيد الغسيل",
+        "icon": "🧺",
+        "description": "غسيل احترافي وتجفيف وكي",
+        "responsible": "المغسلة الشريكة",
+        "cost_to_platform": 0.500
+      },
+      {
+        "step": 4,
+        "status": "photographing",
+        "status_ar": "قيد التصوير",
+        "icon": "📸",
+        "description": "تصوير احترافي بخلفية وإضاءة مناسبة",
+        "responsible": "المصور",
+        "cost_to_platform": 0.300
+      },
+      {
+        "step": 5,
+        "status": "perfuming",
+        "status_ar": "تم التبخير والتعطير",
+        "icon": "🌸",
+        "description": "تبخيرة معطرة للقطعة",
+        "responsible": "فريق المعالجة",
+        "cost_to_platform": 0.200
+      },
+      {
+        "step": 6,
+        "status": "packing",
+        "status_ar": "تم التغليف",
+        "icon": "📦",
+        "description": "تغليف أنيق مع ملصق وبطاقة",
+        "responsible": "فريق المعالجة",
+        "cost_to_platform": 0.300
+      },
+      {
+        "step": 7,
+        "status": "listed",
+        "status_ar": "معروضة للبيع",
+        "icon": "🛒",
+        "description": "القطعة متاحة في المتجر للشراء",
+        "responsible": "النظام",
+        "cost_to_platform": 0
+      },
+      {
+        "step": 8,
+        "status": "sold",
+        "status_ar": "مباعة",
+        "icon": "💰",
+        "description": "تم شراء القطعة من مشتري",
+        "responsible": "النظام",
+        "cost_to_platform": 0
+      },
+      {
+        "step": 9,
+        "status": "shipping_to_buyer",
+        "status_ar": "قيد الشحن للمشتري",
+        "icon": "🚚",
+        "description": "شحن القطعة من المستودع لعنوان المشتري",
+        "responsible": "شركة الشحن",
+        "cost_to_platform": 1.500
+      },
+      {
+        "step": 10,
+        "status": "delivered",
+        "status_ar": "تم التسليم",
+        "icon": "✅",
+        "description": "وصلت القطعة للمشتري",
+        "responsible": "شركة الشحن",
+        "cost_to_platform": 0
+      },
+      {
+        "step": 11,
+        "status": "rejected",
+        "status_ar": "مرفوضة",
+        "icon": "❌",
+        "description": "لم تجتاز الفحص (تالفة/ملوثة/لا تناسب المنصة)",
+        "responsible": "فريق الجودة",
+        "cost_to_platform": 0,
+        "action": "إبلاغ البائع وإرجاع القطعة على حسابه"
+      },
+      {
+        "step": 12,
+        "status": "returned",
+        "status_ar": "مرتجعة",
+        "icon": "🔄",
+        "description": "أعادها المشتري خلال فترة الضمان",
+        "responsible": "فريق خدمة العملاء",
+        "cost_to_platform": 1.500,
+        "condition": "إرجاع خلال 3 أيام من الاستلام بحالة القطعة كما هي"
+      }
+    ]
+  },
+
+  "wallet": {
+    "description": "نظام المحفظة الذكية للمستخدمين",
+    "types": {
+      "cash_balance": {
+        "name": "الرصيد النقدي",
+        "name_ar": "رصيد نقدي",
+        "icon": "💰",
+        "color": "#10b981",
+        "description": "أموال جاهزة للاستخدام — من مبيعات أو تحويلات",
+        "can_withdraw": true,
+        "can_invest": true,
+        "can_buy": true,
+        "can_transfer_points": true,
+        "min_withdrawal": 2.000,
+        "max_withdrawal_per_day": 100.000,
+        "withdrawal_fee": 0.500,
+        "withdrawal_methods": ["bank_transfer", "wallet_transfer"],
+        "withdrawal_time": "1-3 أيام عمل"
+      },
+      "invested_balance": {
+        "name": "الرصيد المستثمر",
+        "name_ar": "رصيد مستثمر",
+        "icon": "📈",
+        "color": "#3b82f6",
+        "description": "أموال مستثمرة في المحافظ الاستثمارية",
+        "can_withdraw": false,
+        "note": "يتم تحويله تلقائياً للرصيد النقدي عند انتهاء فترة الاقفال"
+      },
+      "loyalty_points": {
+        "name": "نقاط الولاء",
+        "name_ar": "نقاط ولاء",
+        "icon": "⭐",
+        "color": "#f59e0b",
+        "description": "نقاط تُكتسب من النشاط على المنصة",
+        "can_convert_to_cash": true,
+        "conversion_rate": {
+          "points": 100,
+          "cash": 0.500,
+          "note": "كل 100 نقطة = 0.500 ريال عماني"
+        },
+        "max_monthly_conversion_to_cash": 50.000,
+        "uses": [
+          {"points": 200, "use": "شحن مجاني لطلب واحد"},
+          {"points": 300, "use": "قسيمة خصم 10%"},
+          {"points": 500, "use": "عرض مميز لمدة 7 أيام"},
+          {"points": 600, "use": "قسيمة خصم 20%"},
+          {"points": 150, "use": "غرسة شجرة باسمك 🌳"}
+        ]
+      }
+    },
+    "transaction_types": [
+      {"type": "sale_income", "type_ar": "دخل بيع", "icon": "🟢", "direction": "in"},
+      {"type": "purchase", "type_ar": "شراء", "icon": "🔴", "direction": "out"},
+      {"type": "invest", "type_ar": "استثمار", "icon": "🔵", "direction": "out"},
+      {"type": "investment_return", "type_ar": "عائد استثمار", "icon": "🟢", "direction": "in"},
+      {"type": "withdrawal", "type_ar": "سحب", "icon": "🔴", "direction": "out"},
+      {"type": "deposit", "type_ar": "إيداع", "icon": "🟢", "direction": "in"},
+      {"type": "points_to_cash", "type_ar": "تحويل نقاط لرصيد", "icon": "🟡", "direction": "in"},
+      {"type": "referral_bonus", "type_ar": "مكافأة إحالة", "icon": "🟡", "direction": "in"},
+      {"type": "loyalty_earned", "type_ar": "نقاط مكتسبة", "icon": "⭐", "direction": "in"},
+      {"type": "loyalty_spent", "type_ar": "نقاط مستخدمة", "icon": "⭐", "direction": "out"},
+      {"type": "shipping_fee", "type_ar": "رسوم شحن سريع", "icon": "🔴", "direction": "out"},
+      {"type": "ad_promotion", "type_ar": "إعلان مميز", "icon": "🔴", "direction": "out"},
+      {"type": "premium_subscription", "type_ar": "اشتراك ذهبي", "icon": "🔴", "direction": "out"},
+      {"type": "refund", "type_ar": "استرداد", "icon": "🟢", "direction": "in"},
+      {"type": "platform_fee", "type_ar": "عمولة المنصة", "icon": "🔴", "direction": "out"}
+    ]
+  },
+
+  "investment_portfolios": {
+    "description": "المحافظ الاستثمارية المتاحة للمستخدمين",
+    "portfolios": [
+      {
+        "id": "growth",
+        "name": "محفظة النمو",
+        "name_en": "Growth Portfolio",
+        "icon": "🟢",
+        "color": "#10b981",
+        "target_audience": "المستثمر الطموح",
+        "expected_return": {
+          "min": 6,
+          "max": 10,
+          "unit": "percent_annually"
+        },
+        "min_investment": 5.000,
+        "max_investment": 500.000,
+        "lock_period_days": 90,
+        "risk_level": "medium",
+        "risk_level_ar": "متوسطة",
+        "how_it_works": "المنصة تستثمر المبلغ في تمويل شراء مخزون جملة من موردين موثوقين وتمويل عمليات التنظيف والإصلاح الاحترافي وتمويل حملات تسويقية",
+        "status": "active",
+        "max_contributors": 500,
+        "created_at": "2026-02-01"
+      },
+      {
+        "id": "credit",
+        "name": "محفظة الائتمان",
+        "name_en": "Credit Portfolio",
+        "icon": "🔵",
+        "color": "#3b82f6",
+        "target_audience": "من يريد الاحتفاظ بالسيولة",
+        "expected_return": {
+          "min": 3,
+          "max": 5,
+          "unit": "percent_annually"
+        },
+        "min_investment": 2.000,
+        "max_investment": 1000.000,
+        "lock_period_days": 0,
+        "risk_level": "low",
+        "risk_level_ar": "منخفضة",
+        "how_it_works": "حساب توفير بعائد أعلى — لا فترة اقفال ويمكن السحب في أي وقت",
+        "status": "active",
+        "max_contributors": 1000,
+        "created_at": "2026-02-01"
+      },
+      {
+        "id": "trader",
+        "name": "محفظة التاجر",
+        "name_en": "Trader Portfolio",
+        "icon": "🟡",
+        "color": "#f59e0b",
+        "target_audience": "تجار الجملة والمتخصصين",
+        "expected_return": {
+          "min": 15,
+          "max": 25,
+          "unit": "percent_monthly"
+        },
+        "min_investment": 10.000,
+        "max_investment": 2000.000,
+        "lock_period_days": 0,
+        "lock_period_note": "حسب دورة البيع (عادة 2-4 أسابيع)",
+        "risk_level": "high",
+        "risk_level_ar": "عالية (لكن محسوبة)",
+        "how_it_works": "المستخدم يستثمر في شراء منتجات بسعر الجملة والمنصة تساعده بإعادة تصويرها وعرضها بسعر أعلى والفارق يعود عليه بعد خصم 10% عمولة",
+        "platform_commission": 10,
+        "status": "active",
+        "max_contributors": 200,
+        "created_at": "2026-03-01"
+      },
+      {
+        "id": "sustainability",
+        "name": "محفظة الاستدامة",
+        "name_en": "Sustainability Portfolio",
+        "icon": "🟣",
+        "color": "#8b5cf6",
+        "target_audience": "من يهتم بالأثر الاجتماعي والبيئي",
+        "expected_return": {
+          "min": 4,
+          "max": 7,
+          "unit": "percent_annually"
+        },
+        "donation_percentage": 1,
+        "donation_description": "1% من العائد يُتبرع لمشاريع بيئية في عُمان",
+        "min_investment": 3.000,
+        "max_investment": 500.000,
+        "lock_period_days": 60,
+        "risk_level": "low",
+        "risk_level_ar": "منخفضة",
+        "how_it_works": "نفس آلية محفظة الائتمان لكن 1% من العائد يُتبرع لمشاريع بيئية بالتعاون مع جمعيات عُمانية",
+        "partners": ["جمعية أصدقاء البيئة", "مبادرة أخضر عُمان"],
+        "status": "active",
+        "max_contributors": 500,
+        "created_at": "2026-04-01"
+      }
+    ],
+    "general_rules": {
+      "min_withdrawal_from_investment": 1.000,
+      "early_withdrawal_penalty": 10,
+      "early_withdrawal_penalty_unit": "percent_of_expected_return",
+      "profit_distribution": "monthly",
+      "profit_distribution_day": 1,
+      "auto_reinvest_option": true,
+      "platform_fee_on_profit": 15,
+      "platform_fee_unit": "percent_of_profit"
+    }
+  },
+
+  "loyalty_points": {
+    "description": "نظام نقاط الولاء — يحل محل التسويق بالعمولة (متوافق مع القانون العُماني)",
+    "earning_rules": [
+      {"action": "referral_signup", "action_ar": "تسجيل شخص عبر رابط الإحالة", "points": 50, "limit_per_month": 50},
+      {"action": "referral_first_purchase", "action_ar": "أول شراء للمُحال", "points": 30, "limit": "once_per_referral"},
+      {"action": "referral_first_sale", "action_ar": "أول بيع للمُحال", "points": 20, "limit": "once_per_referral"},
+      {"action": "sell_item", "action_ar": "بيع قطعة", "points": 10, "limit": "unlimited"},
+      {"action": "buy_item", "action_ar": "شراء قطعة", "points": 5, "limit": "unlimited"},
+      {"action": "rate_seller", "action_ar": "تقييم بائع", "points": 3, "limit": "once_per_order"},
+      {"action": "daily_login", "action_ar": "تسجيل دخول يومي", "points": 2, "limit": "once_per_day"},
+      {"action": "add_profile_photo", "action_ar": "إضافة صورة شخصية", "points": 10, "limit": "once"},
+      {"action": "complete_profile", "action_ar": "إكمال الملف الشخصي", "points": 15, "limit": "once"},
+      {"action": "first_investment", "action_ar": "أول استثمار", "points": 25, "limit": "once"},
+      {"action": "share_product", "action_ar": "مشاركة منتج على السوشال ميديا", "points": 2, "limit": "10_per_day"},
+      {"action": "write_review", "action_ar": "كتابة تقييم مفصّل", "points": 5, "limit": "5_per_month"},
+      {"action": "environmental_action", "action_ar": "استخدام نقاط للبيئة (غرسة شجرة)", "points": 5, "limit": "once_per_action", "note": "مكافأة إضافية"}
+    ],
+    "levels": [
+      {
+        "id": "bronze",
+        "name": "عضو فضولي",
+        "name_en": "Curious Member",
+        "icon": "🥉",
+        "min_points": 0,
+        "max_points": 500,
+        "benefits": {
+          "referral_points": 50,
+          "first_purchase_referral_points": 30,
+          "first_sale_referral_points": 20
+        }
+      },
+      {
+        "id": "silver",
+        "name": "عضو نشط",
+        "name_en": "Active Member",
+        "icon": "🥈",
+        "min_points": 501,
+        "max_points": 2000,
+        "benefits": {
+          "referral_points": 60,
+          "first_purchase_referral_points": 35,
+          "first_sale_referral_points": 25,
+          "free_shipping": "every_3_months",
+          "points_to_cash_rate": {"points": 100, "cash": 0.500}
+        }
+      },
+      {
+        "id": "gold",
+        "name": "عضو مميز",
+        "name_en": "Premium Member",
+        "icon": "🥇",
+        "min_points": 2001,
+        "max_points": 5000,
+        "benefits": {
+          "referral_points": 75,
+          "first_purchase_referral_points": 45,
+          "first_sale_referral_points": 35,
+          "free_shipping": "monthly",
+          "profile_badge": true,
+          "priority_support": true,
+          "points_to_cash_rate": {"points": 100, "cash": 0.500}
+        }
+      },
+      {
+        "id": "vip",
+        "name": "عضو VIP",
+        "name_en": "VIP Member",
+        "icon": "💎",
+        "min_points": 5001,
+        "max_points": null,
+        "benefits": {
+          "referral_points": 100,
+          "first_purchase_referral_points": 60,
+          "first_sale_referral_points": 50,
+          "free_shipping": "unlimited",
+          "profile_badge": true,
+          "priority_support": true,
+          "exclusive_events": true,
+          "ambassador_title": true,
+          "points_to_cash_rate": {"points": 80, "cash": 0.500}
+        }
+      }
+    ],
+    "limits": {
+      "max_referrals_per_month": 50,
+      "max_points_to_cash_conversion_per_month": 50.000,
+      "points_expiry_months": 12,
+      "anti_fraud": {
+        "no_points_for_duplicate_accounts": true,
+        "referral_must_complete_action": true,
+        "referral_action_required": "purchase_or_sale",
+        "platform_right_to_revoke": true
+      }
+    }
+  },
+
+  "referral_system": {
+    "description": "نظام الإحالات — مكافآت بنقاط ولاء فقط (لا تحويلات مالية مباشرة)",
+    "legal_note": "هذا النظام متوافق مع قوانين سلطنة عُمان — لا يعتبر تسويقاً هرمياً",
+    "referral_link_format": "https://thawbthani.om/ref/{user_id}",
+    "referral_code_format": "TT-{random_6_chars}",
+    "qr_code": true,
+    "sharing_platforms": ["whatsapp", "instagram", "snapchat", "twitter", "sms", "copy_link"],
+    "tracking": {
+      "track_signup": true,
+      "track_first_purchase": true,
+      "track_first_sale": true,
+      "track_subsequent_activity": false,
+      "note": "نقاط الإحالة تُمنح فقط عند التسجيل وأول شراء وأول بيع — لا مكافآت مستمرة"
+    },
+    "anti_abuse": {
+      "unique_device_check": true,
+      "unique_phone_check": true,
+      "unique_ip_check": true,
+      "cooldown_between_referrals_hours": 1,
+      "max_referrals_from_same_ip_per_day": 3
+    }
+  },
+
+  "platform_revenue": {
+    "description": "مصادر إيرادات المنصة",
+    "primary_revenue": {
+      "name": "عمولة البيع",
+      "amount_per_item": 4.000,
+      "costs_per_item": 2.800,
+      "net_profit_per_item": 1.200,
+      "profit_margin": "30%"
+    },
+    "secondary_revenues": [
+      {
+        "id": "featured_ads",
+        "name": "الإعلانات المميزة",
+        "name_ar": "إعلانات مميزة",
+        "description": "بائع يدفع لعرض منتجه في الصفحة الرئيسية",
+        "pricing": [
+          {"duration_days": 3, "price": 1.000},
+          {"duration_days": 7, "price": 2.000},
+          {"duration_days": 14, "price": 3.500}
+        ],
+        "estimated_monthly_revenue": "200-500 ر.ع"
+      },
+      {
+        "id": "premium_subscription",
+        "name": "الاشتراك الذهبي",
+        "name_ar": "بائع ذهبي",
+        "monthly_price": 3.000,
+        "benefits": [
+          "عمولة مخفضة (3.5 ر.ع بدلاً من 4 ر.ع)",
+          "تصوير إضافي مجاني (5 صور)",
+          "أولوية في نتائج البحث",
+          "تقارير مفصلة عن أداء المنتجات",
+          "شارة ذهبية على الملف الشخصي"
+        ],
+        "estimated_monthly_revenue": "300-900 ر.ع"
+      },
+      {
+        "id": "express_shipping",
+        "name": "التوصيل السريع",
+        "name_ar": "توصيل سريع",
+        "description": "توصيل نفس اليوم مقابل رسوم إضافية",
+        "price": 1.500,
+        "paid_by": "المشتري",
+        "estimated_monthly_revenue": "150-400 ر.ع"
+      },
+      {
+        "id": "bulk_service",
+        "name": "خدمة الإرسال بالنيابة",
+        "name_ar": "إرسال بالنيابة",
+        "description": "بائع يرسل كل ملابسه دفعة واحدة والمنصة تتولى كل شيء",
+        "commission": 6.000,
+        "note": "بدلاً من 4 ر.ع لأن المنصة تستلم القطع أيضاً",
+        "estimated_monthly_revenue": "200-600 ر.ع"
+      },
+      {
+        "id": "investment_fees",
+        "name": "رسوم المحافظ الاستثمارية",
+        "name_ar": "رسوم استثمارية",
+        "platform_fee_on_profit": 15,
+        "unit": "percent_of_profit",
+        "estimated_monthly_revenue": "100-300 ر.ع"
+      }
+    ]
+  },
+
+  "financial_projections": {
+    "description": "التوقعات المالية الشهرية",
+    "monthly_projections": [
+      {
+        "month": 1,
+        "items_sold": 50,
+        "gross_revenue": 200.000,
+        "total_costs": 140.000,
+        "net_profit": 60.000,
+        "profit_margin": "30%"
+      },
+      {
+        "month": 2,
+        "items_sold": 120,
+        "gross_revenue": 480.000,
+        "total_costs": 336.000,
+        "net_profit": 144.000,
+        "profit_margin": "30%"
+      },
+      {
+        "month": 3,
+        "items_sold": 250,
+        "gross_revenue": 1000.000,
+        "total_costs": 700.000,
+        "net_profit": 300.000,
+        "profit_margin": "30%"
+      },
+      {
+        "month": 4,
+        "items_sold": 400,
+        "gross_revenue": 1600.000,
+        "total_costs": 1120.000,
+        "net_profit": 480.000,
+        "profit_margin": "30%"
+      },
+      {
+        "month": 5,
+        "items_sold": 600,
+        "gross_revenue": 2400.000,
+        "total_costs": 1680.000,
+        "net_profit": 720.000,
+        "profit_margin": "30%"
+      },
+      {
+        "month": 6,
+        "items_sold": 900,
+        "gross_revenue": 3600.000,
+        "total_costs": 2520.000,
+        "net_profit": 1080.000,
+        "profit_margin": "30%"
+      }
+    ],
+    "stable_state": {
+      "description": "بعد 6-8 أشهر من الإطلاق",
+      "monthly_items_sold": 1000,
+      "revenue_breakdown": {
+        "commission_sales": 4000.000,
+        "featured_ads": 400.000,
+        "premium_subscriptions": 600.000,
+        "express_shipping": 250.000,
+        "bulk_service": 400.000,
+        "investment_fees": 200.000,
+        "total_revenue": 5850.000
+      },
+      "cost_breakdown": {
+        "washing": 500.000,
+        "packaging_and_perfuming": 500.000,
+        "shipping": 1500.000,
+        "photography": 300.000,
+        "operations_rent": 200.000,
+        "operations_staff": 400.000,
+        "tech_and_maintenance": 200.000,
+        "marketing": 500.000,
+        "total_costs": 4100.000
+      },
+      "net_profit": 1750.000,
+      "net_profit_margin": "29.9%"
+    },
+    "volume_discounts": {
+      "description": "كيف تتحسن التكاليف مع زيادة الحجم",
+      "at_500_items": {
+        "shipping_cost": 1.500,
+        "washing_cost": 0.500,
+        "total_cost": 2.800,
+        "profit_margin": "30%"
+      },
+      "at_2000_items": {
+        "shipping_cost": 1.100,
+        "washing_cost": 0.350,
+        "packaging_cost": 0.200,
+        "total_cost": 2.150,
+        "profit_margin": "46%"
+      },
+      "at_5000_items": {
+        "shipping_cost": 0.900,
+        "washing_cost": 0.250,
+        "total_cost": 1.750,
+        "profit_margin": "56%"
+      }
+    }
+  },
+
+  "users": {
+    "description": "بيانات تجريبية للمستخدمين",
+    "sample_users": [
+      {
+        "id": "USR-001",
+        "name": "سارة أحمد",
+        "phone": "+968-91234567",
+        "email": "sara@email.com",
+        "type": "both",
+        "type_ar": "بائع + مشتري",
+        "joined_at": "2026-01-15",
+        "wallet": {
+          "cash_balance": 32.000,
+          "invested_balance": 10.000,
+          "loyalty_points": 2340,
+          "loyalty_level": "silver",
+          "loyalty_level_ar": "🥈 عضو نشط"
+        },
+        "seller_stats": {
+          "items_listed": 12,
+          "items_sold": 35,
+          "total_sales": 420.000,
+          "platform_commission_paid": 140.000,
+          "net_earnings": 280.000,
+          "average_rating": 4.7
+        },
+        "buyer_stats": {
+          "total_orders": 18,
+          "total_purchases": 216.000,
+          "ratings_given": 12
+        },
+        "referral_stats": {
+          "total_referrals": 15,
+          "referrals_this_month": 8,
+          "points_from_referrals": 520,
+          "referral_link": "https://thawbthani.om/ref/sara2024",
+          "referral_code": "TT-SARA24"
+        },
+        "investments": [
+          {
+            "portfolio_id": "growth",
+            "portfolio_name": "محفظة النمو",
+            "amount_invested": 10.000,
+            "invested_at": "2026-02-01",
+            "matures_at": "2026-05-01",
+            "expected_return": 8,
+            "current_value": 10.800,
+            "status": "active"
+          }
+        ],
+        "status": "active"
+      },
+      {
+        "id": "USR-002",
+        "name": "نورة خالد",
+        "phone": "+968-92345678",
+        "email": "noura@email.com",
+        "type": "buyer",
+        "type_ar": "مشتري",
+        "joined_at": "2026-01-20",
+        "wallet": {
+          "cash_balance": 5.500,
+          "invested_balance": 0,
+          "loyalty_points": 890,
+          "loyalty_level": "bronze",
+          "loyalty_level_ar": "🥉 عضو فضولي"
+        },
+        "buyer_stats": {
+          "total_orders": 8,
+          "total_purchases": 96.000,
+          "ratings_given": 5
+        },
+        "referral_stats": {
+          "total_referrals": 3,
+          "referred_by": "USR-001",
+          "referral_link": "https://thawbthani.om/ref/noura2024",
+          "referral_code": "TT-NOUR24"
+        },
+        "status": "active"
+      },
+      {
+        "id": "USR-003",
+        "name": "مريم سعيد",
+        "phone": "+968-93456789",
+        "email": "mariam@email.com",
+        "type": "seller",
+        "type_ar": "بائع",
+        "joined_at": "2026-02-01",
+        "wallet": {
+          "cash_balance": 18.750,
+          "invested_balance": 5.000,
+          "loyalty_points": 1560,
+          "loyalty_level": "silver",
+          "loyalty_level_ar": "🥈 عضو نشط"
+        },
+        "seller_stats": {
+          "items_listed": 8,
+          "items_sold": 22,
+          "total_sales": 264.000,
+          "platform_commission_paid": 88.000,
+          "net_earnings": 176.000,
+          "average_rating": 4.9
+        },
+        "referral_stats": {
+          "total_referrals": 7,
+          "referred_by": "USR-001"
+        },
+        "investments": [
+          {
+            "portfolio_id": "credit",
+            "portfolio_name": "محفظة الائتمان",
+            "amount_invested": 5.000,
+            "invested_at": "2026-02-15",
+            "matures_at": null,
+            "expected_return": 4,
+            "current_value": 5.017,
+            "status": "active"
+          }
+        ],
+        "is_premium": true,
+        "premium_since": "2026-02-10",
+        "status": "active"
+      }
+    ]
+  },
+
+  "sample_orders": {
+    "description": "بيانات تجريبية للطلبات",
+    "orders": [
+      {
+        "order_id": "ORD-1042",
+        "item": {
+          "name": "فستان سهرة أسود",
+          "category": "فساتين",
+          "size": "M",
+          "brand": "زارا",
+          "condition": "ممتازة",
+          "photos": ["photo1.jpg", "photo2.jpg", "photo3.jpg"]
+        },
+        "seller_id": "USR-001",
+        "seller_name": "سارة أحمد",
+        "buyer_id": "USR-002",
+        "buyer_name": "نورة خالد",
+        "sale_price": 12.000,
+        "financials": {
+          "sale_price": 12.000,
+          "platform_commission": 4.000,
+          "seller_receives": 8.000,
+          "platform_costs": {
+            "washing": 0.500,
+            "packaging_perfuming": 0.500,
+            "shipping": 1.500,
+            "photography": 0.300,
+            "total_costs": 2.800
+          },
+          "platform_net_profit": 1.200
+        },
+        "lifecycle": [
+          {"step": "received", "date": "2026-01-12", "time": "10:00", "done": true},
+          {"step": "inspected", "date": "2026-01-12", "time": "14:00", "done": true, "result": "approved"},
+          {"step": "washed", "date": "2026-01-13", "time": "09:00", "done": true},
+          {"step": "photographed", "date": "2026-01-13", "time": "15:00", "done": true},
+          {"step": "perfumed", "date": "2026-01-13", "time": "16:00", "done": true},
+          {"step": "packed", "date": "2026-01-13", "time": "17:00", "done": true},
+          {"step": "listed", "date": "2026-01-13", "time": "18:00", "done": true},
+          {"step": "sold", "date": "2026-01-15", "time": "11:30", "done": true},
+          {"step": "shipping", "date": "2026-01-15", "time": "14:00", "done": true},
+          {"step": "delivered", "date": "2026-01-17", "time": "10:00", "done": true}
+        ],
+        "status": "delivered",
+        "status_ar": "تم التسليم",
+        "created_at": "2026-01-12",
+        "completed_at": "2026-01-17"
+      }
+    ]
+  },
+
+  "sample_transactions": {
+    "description": "سجل عمليات مالية تجريبي",
+    "transactions": [
+      {
+        "id": "TXN-001",
+        "user_id": "USR-001",
+        "type": "sale_income",
+        "type_ar": "دخل بيع",
+        "amount": 8.000,
+        "direction": "in",
+        "balance_before": 24.000,
+        "balance_after": 32.000,
+        "description": "بيع فستان سهرة أسود — الطلب #ORD-1042",
+        "date": "2026-01-15",
+        "time": "11:30",
+        "status": "completed"
+      },
+      {
+        "id": "TXN-002",
+        "user_id": "USR-001",
+        "type": "invest",
+        "type_ar": "استثمار",
+        "amount": 5.000,
+        "direction": "out",
+        "balance_before": 37.000,
+        "balance_after": 32.000,
+        "description": "استثمار في محفظة النمو",
+        "date": "2026-02-01",
+        "time": "10:15",
+        "status": "completed"
+      },
+      {
+        "id": "TXN-003",
+        "user_id": "USR-001",
+        "type": "loyalty_earned",
+        "type_ar": "نقاط مكتسبة",
+        "amount": 50,
+        "direction": "in",
+        "unit": "points",
+        "points_before": 2290,
+        "points_after": 2340,
+        "description": "تسجيل نورة عبر رابط الإحالة",
+        "date": "2026-01-20",
+        "time": "09:00",
+        "status": "completed"
+      },
+      {
+        "id": "TXN-004",
+        "user_id": "USR-002",
+        "type": "purchase",
+        "type_ar": "شراء",
+        "amount": 12.000,
+        "direction": "out",
+        "balance_before": 17.500,
+        "balance_after": 5.500,
+        "description": "شراء فستان سهرة أسود — الطلب #ORD-1042",
+        "date": "2026-01-15",
+        "time": "11:30",
+        "status": "completed"
+      },
+      {
+        "id": "TXN-005",
+        "user_id": "USR-001",
+        "type": "investment_return",
+        "type_ar": "عائد استثمار",
+        "amount": 0.800,
+        "direction": "in",
+        "balance_before": 31.200,
+        "balance_after": 32.000,
+        "description": "عائد شهري من محفظة النمو",
+        "date": "2026-03-01",
+        "time": "00:00",
+        "status": "completed"
+      }
+    ]
+  },
+
+  "sample_funds": {
+    "description": "صناديق استثمارية تجريبية",
+    "funds": [
+      {
+        "id": "FUND-001",
+        "name": "صندوق فساتين السهرة",
+        "category": "فساتين سهرة",
+        "total_contributors": 45,
+        "total_capital": 450.000,
+        "individual_subscription": 10.000,
+        "items_count": 90,
+        "average_sale_price": 12.000,
+        "expected_total_sales": 1080.000,
+        "expected_profit": 630.000,
+        "profit_per_contributor": 14.000,
+        "return_percentage": 40,
+        "status": "active",
+        "created_at": "2026-03-01",
+        "ends_at": "2026-04-01"
+      },
+      {
+        "id": "FUND-002",
+        "name": "صندوق ماركات الشباب",
+        "category": "ملابس شبابية ماركات",
+        "total_contributors": 80,
+        "total_capital": 800.000,
+        "individual_subscription": 10.000,
+        "items_count": 120,
+        "average_sale_price": 15.000,
+        "expected_total_sales": 1800.000,
+        "expected_profit": 1000.000,
+        "profit_per_contributor": 12.500,
+        "return_percentage": 25,
+        "status": "active",
+        "created_at": "2026-03-05",
+        "ends_at": "2026-04-05"
+      },
+      {
+        "id": "FUND-003",
+        "name": "صندوق أطفال وعائلة",
+        "category": "ملابس أطفال وعائلية",
+        "total_contributors": 60,
+        "total_capital": 300.000,
+        "individual_subscription": 5.000,
+        "items_count": 150,
+        "average_sale_price": 5.000,
+        "expected_total_sales": 750.000,
+        "expected_profit": 450.000,
+        "profit_per_contributor": 7.500,
+        "return_percentage": 50,
+        "status": "active",
+        "created_at": "2026-03-10",
+        "ends_at": "2026-04-10"
+      }
+    ]
+  },
+
+  "notifications": {
+    "admin_notifications": [
+      {"type": "new_item_received", "type_ar": "قطعة جديدة وصلت للمستودع", "icon": "📦", "priority": "normal"},
+      {"type": "item_sold", "type_ar": "تم بيع قطعة (4 ر.ع عمولة)", "icon": "💰", "priority": "normal"},
+      {"type": "wallet_review_needed", "type_ar": "محفظة مستخدم تحتاج مراجعة", "icon": "⚠️", "priority": "high"},
+      {"type": "investment_matured", "type_ar": "استثمار ناضج — حان وقت توزيع العوائد", "icon": "📈", "priority": "high"},
+      {"type": "item_rejected", "type_ar": "قطعة مرفوضة — يُبلّغ البائع", "icon": "❌", "priority": "normal"},
+      {"type": "large_withdrawal", "type_ar": "طلب سحب مبلغ كبير — يحتاج تأكيد", "icon": "🚨", "priority": "critical"},
+      {"type": "new_premium_subscriber", "type_ar": "مشترك ذهبي جديد", "icon": "⭐", "priority": "normal"},
+      {"type": "monthly_report_ready", "type_ar": "التقرير الشهري جاهز", "icon": "📊", "priority": "normal"}
+    ],
+    "user_notifications": [
+      {"type": "item_sold_notification", "type_ar": "تم بيع قطعتك! +X ر.ع في محفظتك", "icon": "💰"},
+      {"type": "item_shipped", "type_ar": "قطعتك في طريقها للمشتري", "icon": "📦"},
+      {"type": "points_earned", "type_ar": "حصلت على X نقاط من البيع", "icon": "⭐"},
+      {"type": "referral_joined", "type_ar": "صديقك سجل عبر رابطك! +50 نقطة", "icon": "👥"},
+      {"type": "investment_return", "type_ar": "عائد استثمارك جاهز! +X ر.ع", "icon": "📈"},
+      {"type": "level_up", "type_ar": "تهانينا! وصلت للمستوى الجديد", "icon": "🎉"},
+      {"type": "tree_planted", "type_ar": "تم زراعة شجرة باسمك! 🌳", "icon": "🌳"},
+      {"type": "points_converted", "type_ar": "تم تحويل X نقطة إلى Y ر.ع", "icon": "💳"},
+      {"type": "item_rejected_seller", "type_ar": "للأسف قطعتك لم تجتاز الفحص", "icon": "❌"},
+      {"type": "daily_bonus", "type_ar": "مكافأة الدخول اليومي! +2 نقطة", "icon": "🎁"}
+    ]
+  },
+
+  "navigation": {
+    "admin_sidebar": [
+      {"name": "الرئيسية", "name_en": "Dashboard", "icon": "📊", "link": "admin-dashboard.html"},
+      {"name": "نقطة البيع", "name_en": "POS", "icon": "🛒", "link": "admin-pos.html"},
+      {"name": "الطلبات", "name_en": "Orders", "icon": "📋", "link": "admin-orders.html"},
+      {"name": "العملاء", "name_en": "Customers", "icon": "👥", "link": "admin-customers.html"},
+      {"name": "المنتجات", "name_en": "Products", "icon": "👕", "link": "admin-products.html"},
+      {"name": "الفروع", "name_en": "Branches", "icon": "🏢", "link": "admin-branches.html"},
+      {"name": "التقارير", "name_en": "Reports", "icon": "📊", "link": "admin-reports.html"},
+      {"name": "---", "type": "divider"},
+      {"name": "قسم المحفظة والأرباح", "type": "section_title"},
+      {"name": "لوحة المحفظة", "name_en": "Wallet Dashboard", "icon": "💰", "link": "admin-wallet.html"},
+      {"name": "المحافظ الاستثمارية", "name_en": "Investments", "icon": "📈", "link": "admin-investment.html"},
+      {"name": "نقاط الولاء", "name_en": "Loyalty Points", "icon": "⭐", "link": "admin-loyalty.html"},
+      {"name": "تقرير الأرباح", "name_en": "Profit Report", "icon": "📊", "link": "admin-reports.html#profits"},
+      {"name": "---", "type": "divider"},
+      {"name": "الإعدادات", "name_en": "Settings", "icon": "⚙️", "link": "admin-settings.html"}
+    ],
+    "user_bottom_nav": [
+      {"name": "الرئيسية", "icon": "🏠", "link": "index.html"},
+      {"name": "تسوّقي", "icon": "🛍️", "link": "shop.html"},
+      {"name": "محفظتي", "icon": "💰", "link": "user-wallet.html"},
+      {"name": "حسابي", "icon": "👤", "link": "profile.html"}
+    ]
+  },
+
+  "css_variables": {
+    "description": "متغيرات CSS الموحدة للمنصة",
+    "colors": {
+      "--bg-primary": "#f8fafc",
+      "--bg-card": "#ffffff",
+      "--bg-sidebar": "#1e293b",
+      "--text-primary": "#1e293b",
+      "--text-secondary": "#64748b",
+      "--text-muted": "#94a3b8",
+      "--border": "#e2e8f0",
+      "--profit-color": "#10b981",
+      "--cost-color": "#ef4444",
+      "--investment-color": "#3b82f6",
+      "--points-color": "#f59e0b",
+      "--premium-color": "#8b5cf6",
+      "--success-bg": "#ecfdf5",
+      "--success-text": "#065f46",
+      "--danger-bg": "#fef2f2",
+      "--danger-text": "#991b1b",
+      "--warning-bg": "#fffbeb",
+      "--warning-text": "#92400e"
+    },
+    "wallet_card_gradient": "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)",
+    "fonts": {
+      "primary": "Tajawal",
+      "secondary": "Cairo",
+      "numbers": "DM Mono"
+    },
+    "animations": {
+      "shimmer": "@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }",
+      "fadeSlideUp": "@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }",
+      "fillBar": "@keyframes fillBar { from { width: 0; } to { width: var(--target-width); } }",
+      "countUp": "يبدأ من 0 ويصل للرقم الحقيقي خلال 1.5 ثانية"
+    }
+  },
+
+  "api_endpoints": {
+    "description": "نقاط النهاية المقترحة للـ API",
+    "wallet": {
+      "GET /api/wallet/balance": "جلب رصيد المستخدم",
+      "GET /api/wallet/transactions": "جلب سجل العمليات",
+      "POST /api/wallet/withdraw": "طلب سحب",
+      "POST /api/wallet/invest": "استثمار في محفظة",
+      "POST /api/wallet/convert-points": "تحويل نقاط لرصيد",
+      "GET /api/wallet/investments": "جلب الاستثمارات النشطة"
+    },
+    "loyalty": {
+      "GET /api/loyalty/points": "جلب رصيد النقاط",
+      "GET /api/loyalty/level": "جلب المستوى الحالي",
+      "GET /api/loyalty/history": "سجل النقاط",
+      "POST /api/loyalty/redeem": "استخدام نقاط"
+    },
+    "referral": {
+      "GET /api/referral/link": "جلب رابط الإحالة",
+      "GET /api/referral/stats": "إحصائيات الإحالات",
+      "GET /api/referral/list": "قائمة المُحالين"
+    },
+    "investments": {
+      "GET /api/investments/portfolios": "جلب المحافظ المتاحة",
+      "POST /api/investments/join": "الانضمام لمحفظة",
+      "GET /api/investments/funds": "جلب الصناديق",
+      "POST /api/investments/fund/join": "الانضمام لصندوق"
+    },
+    "orders": {
+      "GET /api/orders": "جلب الطلبات",
+      "GET /api/orders/:id": "تفاصيل طلب",
+      "PUT /api/orders/:id/status": "تحديث حالة الطلب",
+      "GET /api/orders/:id/financials": "التفاصيل المالية للطلب"
+    },
+    "admin": {
+      "GET /api/admin/dashboard": "بيانات لوحة التحكم",
+      "GET /api/admin/wallets": "جميع المحافظ",
+      "GET /api/admin/revenue": "تقرير الإيرادات",
+      "GET /api/admin/costs": "تقرير التكاليف",
+      "GET /api/admin/profit": "تقرير الأرباح",
+      "PUT /api/admin/wallet/:id/freeze": "تجميد محفظة",
+      "POST /api/admin/wallet/:id/adjust": "تعديل رصيد",
+      "POST /api/admin/investment/create": "إنشاء محفظة استثمارية",
+      "POST /api/admin/fund/create": "إنشاء صندوق استثماري"
+    }
+  },
+
+  "database_schema": {
+    "description": "هيكل قاعدة البيانات المقترح",
+    "tables": {
+      "users": {
+        "columns": ["id", "name", "phone", "email", "type", "loyalty_level", "loyalty_points", "referral_code", "referred_by", "is_premium", "premium_since", "status", "created_at"]
+      },
+      "wallets": {
+        "columns": ["id", "user_id", "cash_balance", "invested_balance", "total_earned", "total_withdrawn", "created_at", "updated_at"]
+      },
+      "transactions": {
+        "columns": ["id", "user_id", "type", "amount", "direction", "unit", "balance_before", "balance_after", "points_before", "points_after", "description", "reference_id", "status", "created_at"]
+      },
+      "investments": {
+        "columns": ["id", "user_id", "portfolio_id", "amount_invested", "invested_at", "matures_at", "expected_return", "current_value", "status", "auto_reinvest"]
+      },
+      "investment_portfolios": {
+        "columns": ["id", "name", "name_en", "icon", "color", "expected_return_min", "expected_return_max", "min_investment", "max_investment", "lock_period_days", "risk_level", "status", "max_contributors"]
+      },
+      "funds": {
+        "columns": ["id", "name", "category", "total_contributors", "total_capital", "individual_subscription", "items_count", "average_sale_price", "expected_profit", "status", "starts_at", "ends_at"]
+      },
+      "fund_contributions": {
+        "columns": ["id", "fund_id", "user_id", "amount", "contributed_at", "profit_earned", "status"]
+      },
+      "items": {
+        "columns": ["id", "seller_id", "name", "category", "size", "brand", "condition", "sale_price", "status", "processing_step", "cost_washing", "cost_packaging", "cost_photography", "cost_shipping", "total_cost", "listed_at", "sold_at"]
+      },
+      "orders": {
+        "columns": ["id", "item_id", "seller_id", "buyer_id", "sale_price", "platform_commission", "seller_receives", "platform_net_profit", "status", "created_at", "completed_at"]
+      },
+      "loyalty_history": {
+        "columns": ["id", "user_id", "action", "points", "direction", "reference_id", "description", "created_at"]
+      },
+      "referrals": {
+        "columns": ["id", "referrer_id", "referred_id", "signup_points_awarded", "first_purchase_points_awarded", "first_sale_points_awarded", "referred_at"]
+      },
+      "notifications": {
+        "columns": ["id", "user_id", "type", "title", "message", "icon", "is_read", "created_at"]
+      },
+      "withdrawals": {
+        "columns": ["id", "user_id", "amount", "method", "bank_details", "status", "requested_at", "processed_at"]
+      }
+    }
+  }
+}
