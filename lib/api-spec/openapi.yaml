@@ -3,13 +3,27 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: StyleLoop API - AI-powered fashion try-on marketplace
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: products
+    description: Product catalog operations
+  - name: tryon
+    description: AI virtual try-on operations
+  - name: measurements
+    description: User body measurements
+  - name: wallet
+    description: User wallet and transactions
+  - name: listings
+    description: User listings for selling clothes
+  - name: cart
+    description: Shopping cart operations
+  - name: dashboard
+    description: Dashboard summary and stats
 paths:
   /healthz:
     get:
@@ -24,6 +38,390 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      summary: List all products
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: brand
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: minPrice
+          in: query
+          schema:
+            type: ["number", "null"]
+        - name: maxPrice
+          in: query
+          schema:
+            type: ["number", "null"]
+        - name: search
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: featured
+          in: query
+          schema:
+            type: ["boolean", "null"]
+      responses:
+        "200":
+          description: List of products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create a new product (for sellers)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProductBody"
+      responses:
+        "201":
+          description: Product created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/featured:
+    get:
+      operationId: getFeaturedProducts
+      tags: [products]
+      summary: Get featured/trending products
+      responses:
+        "200":
+          description: Featured products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+
+  /products/{id}:
+    get:
+      operationId: getProduct
+      tags: [products]
+      summary: Get product by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Product details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Not found
+
+  /tryon:
+    post:
+      operationId: createTryOn
+      tags: [tryon]
+      summary: Initiate AI virtual try-on for a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTryOnBody"
+      responses:
+        "201":
+          description: Try-on session created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TryOnSession"
+
+  /tryon/history:
+    get:
+      operationId: getTryOnHistory
+      tags: [tryon]
+      summary: Get user's try-on history
+      responses:
+        "200":
+          description: Try-on history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TryOnSession"
+
+  /tryon/{id}:
+    get:
+      operationId: getTryOnSession
+      tags: [tryon]
+      summary: Get try-on session by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Try-on session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TryOnSession"
+
+  /measurements:
+    get:
+      operationId: getMeasurements
+      tags: [measurements]
+      summary: Get user's saved body measurements
+      responses:
+        "200":
+          description: User measurements
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Measurements"
+    put:
+      operationId: updateMeasurements
+      tags: [measurements]
+      summary: Update user's body measurements
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateMeasurementsBody"
+      responses:
+        "200":
+          description: Updated measurements
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Measurements"
+
+  /wallet:
+    get:
+      operationId: getWallet
+      tags: [wallet]
+      summary: Get user wallet balance and transactions
+      responses:
+        "200":
+          description: Wallet info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Wallet"
+
+  /wallet/transactions:
+    get:
+      operationId: getTransactions
+      tags: [wallet]
+      summary: Get wallet transaction history
+      responses:
+        "200":
+          description: Transactions list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Transaction"
+
+  /listings:
+    get:
+      operationId: listMyListings
+      tags: [listings]
+      summary: Get user's listings (items for sale)
+      responses:
+        "200":
+          description: User listings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Listing"
+    post:
+      operationId: createListing
+      tags: [listings]
+      summary: Create a new listing to sell a clothing item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateListingBody"
+      responses:
+        "201":
+          description: Listing created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Listing"
+
+  /listings/{id}:
+    get:
+      operationId: getListing
+      tags: [listings]
+      summary: Get listing by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Listing details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Listing"
+    patch:
+      operationId: updateListing
+      tags: [listings]
+      summary: Update listing
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateListingBody"
+      responses:
+        "200":
+          description: Updated listing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Listing"
+    delete:
+      operationId: deleteListing
+      tags: [listings]
+      summary: Delete listing
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /cart:
+    get:
+      operationId: getCart
+      tags: [cart]
+      summary: Get user's shopping cart
+      responses:
+        "200":
+          description: Cart contents
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cart"
+    post:
+      operationId: addToCart
+      tags: [cart]
+      summary: Add item to cart
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddToCartBody"
+      responses:
+        "200":
+          description: Updated cart
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cart"
+
+  /cart/{productId}:
+    delete:
+      operationId: removeFromCart
+      tags: [cart]
+      summary: Remove item from cart
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Updated cart
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cart"
+
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get dashboard summary stats
+      responses:
+        "200":
+          description: Dashboard statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /dashboard/activity:
+    get:
+      operationId: getRecentActivity
+      tags: [dashboard]
+      summary: Get recent activity feed
+      responses:
+        "200":
+          description: Recent activity
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityItem"
+
+  /dashboard/matches:
+    get:
+      operationId: getSizeMatches
+      tags: [dashboard]
+      summary: Get size-matched products for user
+      responses:
+        "200":
+          description: Size-matched products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SizeMatch"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +432,422 @@ components:
       required:
         - status
 
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        nameAr:
+          type: string
+        brand:
+          type: string
+        price:
+          type: number
+        originalPrice:
+          type: ["number", "null"]
+        size:
+          type: string
+        category:
+          type: string
+        imageUrl:
+          type: string
+        matchPercent:
+          type: ["number", "null"]
+        badge:
+          type: ["string", "null"]
+        isNew:
+          type: boolean
+        isFeatured:
+          type: boolean
+        hasTryOn:
+          type: boolean
+        sellerId:
+          type: ["integer", "null"]
+      required:
+        - id
+        - name
+        - nameAr
+        - brand
+        - price
+        - size
+        - category
+        - imageUrl
+        - isNew
+        - isFeatured
+        - hasTryOn
+
+    CreateProductBody:
+      type: object
+      properties:
+        name:
+          type: string
+        nameAr:
+          type: string
+        brand:
+          type: string
+        price:
+          type: number
+        size:
+          type: string
+        category:
+          type: string
+        imageUrl:
+          type: string
+        hasTryOn:
+          type: boolean
+      required:
+        - name
+        - nameAr
+        - brand
+        - price
+        - size
+        - category
+        - imageUrl
+
+    TryOnSession:
+      type: object
+      properties:
+        id:
+          type: integer
+        productId:
+          type: integer
+        productName:
+          type: string
+        productBrand:
+          type: string
+        resultImageUrl:
+          type: ["string", "null"]
+        matchPercent:
+          type: number
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+        createdAt:
+          type: string
+      required:
+        - id
+        - productId
+        - productName
+        - productBrand
+        - matchPercent
+        - status
+        - createdAt
+
+    CreateTryOnBody:
+      type: object
+      properties:
+        productId:
+          type: integer
+      required:
+        - productId
+
+    Measurements:
+      type: object
+      properties:
+        id:
+          type: integer
+        chest:
+          type: ["number", "null"]
+        waist:
+          type: ["number", "null"]
+        hips:
+          type: ["number", "null"]
+        arm:
+          type: ["number", "null"]
+        thigh:
+          type: ["number", "null"]
+        neck:
+          type: ["number", "null"]
+        height:
+          type: ["number", "null"]
+        weight:
+          type: ["number", "null"]
+        sizeShirts:
+          type: ["string", "null"]
+        sizeJeans:
+          type: ["string", "null"]
+        sizeDresses:
+          type: ["string", "null"]
+        sizeShoes:
+          type: ["string", "null"]
+      required:
+        - id
+
+    UpdateMeasurementsBody:
+      type: object
+      properties:
+        chest:
+          type: ["number", "null"]
+        waist:
+          type: ["number", "null"]
+        hips:
+          type: ["number", "null"]
+        arm:
+          type: ["number", "null"]
+        thigh:
+          type: ["number", "null"]
+        neck:
+          type: ["number", "null"]
+        height:
+          type: ["number", "null"]
+        weight:
+          type: ["number", "null"]
+        sizeShirts:
+          type: ["string", "null"]
+        sizeJeans:
+          type: ["string", "null"]
+        sizeDresses:
+          type: ["string", "null"]
+        sizeShoes:
+          type: ["string", "null"]
+
+    Wallet:
+      type: object
+      properties:
+        id:
+          type: integer
+        totalBalance:
+          type: number
+        cashBalance:
+          type: number
+        internalBalance:
+          type: number
+        bonusBalance:
+          type: number
+      required:
+        - id
+        - totalBalance
+        - cashBalance
+        - internalBalance
+        - bonusBalance
+
+    Transaction:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [sale, purchase, bonus, withdrawal, exchange]
+        description:
+          type: string
+        amount:
+          type: number
+        createdAt:
+          type: string
+      required:
+        - id
+        - type
+        - description
+        - amount
+        - createdAt
+
+    Listing:
+      type: object
+      properties:
+        id:
+          type: integer
+        brand:
+          type: string
+        size:
+          type: string
+        condition:
+          type: string
+          enum: [new, excellent, good]
+        description:
+          type: string
+        imageUrl:
+          type: string
+        suggestedPrice:
+          type: number
+        sellerEarnings:
+          type: number
+        bonusAmount:
+          type: number
+        status:
+          type: string
+          enum: [active, sold, pending]
+        createdAt:
+          type: string
+      required:
+        - id
+        - brand
+        - size
+        - condition
+        - description
+        - imageUrl
+        - suggestedPrice
+        - sellerEarnings
+        - bonusAmount
+        - status
+        - createdAt
+
+    CreateListingBody:
+      type: object
+      properties:
+        brand:
+          type: string
+        size:
+          type: string
+        condition:
+          type: string
+          enum: [new, excellent, good]
+        description:
+          type: string
+        imageUrl:
+          type: string
+        suggestedPrice:
+          type: number
+      required:
+        - brand
+        - size
+        - condition
+        - description
+        - imageUrl
+        - suggestedPrice
+
+    UpdateListingBody:
+      type: object
+      properties:
+        brand:
+          type: ["string", "null"]
+        size:
+          type: ["string", "null"]
+        condition:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        status:
+          type: ["string", "null"]
+
+    Cart:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CartItem"
+        total:
+          type: number
+      required:
+        - items
+        - total
+
+    CartItem:
+      type: object
+      properties:
+        productId:
+          type: integer
+        productName:
+          type: string
+        productNameAr:
+          type: string
+        brand:
+          type: string
+        price:
+          type: number
+        size:
+          type: string
+        imageUrl:
+          type: string
+        quantity:
+          type: integer
+      required:
+        - productId
+        - productName
+        - productNameAr
+        - brand
+        - price
+        - size
+        - imageUrl
+        - quantity
+
+    AddToCartBody:
+      type: object
+      properties:
+        productId:
+          type: integer
+        quantity:
+          type: integer
+      required:
+        - productId
+
+    DashboardStats:
+      type: object
+      properties:
+        activeListings:
+          type: integer
+        totalTransactions:
+          type: integer
+        totalSalesAmount:
+          type: number
+        averageMatchPercent:
+          type: number
+        weeklyListingsChange:
+          type: integer
+        transactionsChangePercent:
+          type: number
+        salesChangePercent:
+          type: number
+      required:
+        - activeListings
+        - totalTransactions
+        - totalSalesAmount
+        - averageMatchPercent
+        - weeklyListingsChange
+        - transactionsChangePercent
+        - salesChangePercent
+
+    ActivityItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [sale, bonus, exchange, purchase]
+        description:
+          type: string
+        detail:
+          type: string
+        amount:
+          type: number
+        createdAt:
+          type: string
+      required:
+        - id
+        - type
+        - description
+        - detail
+        - amount
+        - createdAt
+
+    SizeMatch:
+      type: object
+      properties:
+        productId:
+          type: integer
+        productName:
+          type: string
+        brand:
+          type: string
+        price:
+          type: number
+        size:
+          type: string
+        matchPercent:
+          type: number
+        imageUrl:
+          type: string
+        note:
+          type: ["string", "null"]
+      required:
+        - productId
+        - productName
+        - brand
+        - price
+        - size
+        - matchPercent
+        - imageUrl

@@ -1,0 +1,38 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "Jx9L04c1IqhMlVGNmEtsP"
+uri = "file://artifacts/styleloop/src/assets/images/hero.png"
+type = "image"
+title = "Hero section image"
+
+[[generated]]
+id = "EB6bkrlA4rRS5Dy7qvQpO"
+uri = "file://artifacts/styleloop/src/assets/images/product-1.png"
+type = "image"
+title = "Product dress image"
+
+[[generated]]
+id = "IVsNFqKJQ_GHgePUH-pRE"
+uri = "file://artifacts/styleloop/src/assets/images/product-2.png"
+type = "image"
+title = "Product abaya image"
+
+[[generated]]
+id = "ZQqvLEKqFSAMOmObY81WS"
+uri = "file://artifacts/styleloop/src/assets/images/product-3.png"
+type = "image"
+title = "Product blouse image"
+
+[[generated]]
+id = "VGAzud5H5WbBR8RuDiojs"
+uri = "file://artifacts/styleloop/src/assets/images/product-4.png"
+type = "image"
+title = "Product coat image"
+
+[[generated]]
+id = "6wm-vCdzT4TIDPfj0YX6k"
+uri = "file://artifacts/styleloop/src/assets/images/tryon-result.png"
+type = "image"
+title = "Try on result image"

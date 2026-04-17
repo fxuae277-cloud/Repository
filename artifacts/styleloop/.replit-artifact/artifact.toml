@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "StyleLoop"
+version = "1.0.0"
+id = "artifacts/styleloop"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18556
+
+[services.development]
+run = "pnpm --filter @workspace/styleloop run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/styleloop", "run", "build" ]
+publicDir = "artifacts/styleloop/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18556"
+BASE_PATH = "/"
