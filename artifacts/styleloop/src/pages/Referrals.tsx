@@ -13,6 +13,10 @@ const statusLabel: Record<string, string> = {
 };
 
 export default function Referrals() {
+  return <Layout><ReferralsBody /></Layout>;
+}
+
+export function ReferralsBody() {
   const { data, isLoading, isError } = useGetReferrals({ query: { queryKey: ["/api/referrals"] } });
   const { toast } = useToast();
 
@@ -21,12 +25,12 @@ export default function Referrals() {
     toast({ title: "تم النسخ", description: `${what} نُسخ للحافظة` });
   }
 
-  if (isLoading) return <Layout><div className="container mx-auto p-8">جاري التحميل...</div></Layout>;
-  if (isError || !data) return <Layout><div className="container mx-auto p-8 text-red-600">تعذّر تحميل بيانات الإحالات، حاولي لاحقاً</div></Layout>;
+  if (isLoading) return <div className="container mx-auto p-8">جاري التحميل...</div>;
+  if (isError || !data) return <div className="container mx-auto p-8 text-red-600">تعذّر تحميل بيانات الإحالات، حاولي لاحقاً</div>;
 
   return (
-    <Layout>
-      <div className="container mx-auto px-4 py-8 max-w-5xl">
+    <>
+      <div className="container mx-auto px-0 py-0 max-w-5xl">
         <div className="mb-8">
           <h1 className="text-4xl font-black text-primary mb-2" data-testid="text-referrals-title">برنامج الإحالات</h1>
           <p className="text-muted-foreground">شاركي صديقاتك واربحي نقاط على كل إحالة</p>
@@ -120,6 +124,6 @@ export default function Referrals() {
           </div>
         )}
       </div>
-    </Layout>
+    </>
   );
 }

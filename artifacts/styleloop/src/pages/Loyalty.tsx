@@ -12,6 +12,10 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Star, ArrowUpCircle, ArrowDownCircle, Gift } from "lucide-react";
 
 export default function Loyalty() {
+  return <Layout><LoyaltyBody /></Layout>;
+}
+
+export function LoyaltyBody() {
   const { data, isLoading, isError } = useGetLoyalty({ query: { queryKey: ["/api/loyalty"] } });
   const [convertOpen, setConvertOpen] = useState(false);
   const [pts, setPts] = useState("100");
@@ -43,12 +47,12 @@ export default function Loyalty() {
     }
   }
 
-  if (isLoading) return <Layout><div className="container mx-auto p-8">جاري التحميل...</div></Layout>;
-  if (isError || !data) return <Layout><div className="container mx-auto p-8 text-red-600">تعذّر تحميل بيانات الولاء، حاولي لاحقاً</div></Layout>;
+  if (isLoading) return <div className="container mx-auto p-8">جاري التحميل...</div>;
+  if (isError || !data) return <div className="container mx-auto p-8 text-red-600">تعذّر تحميل بيانات الولاء، حاولي لاحقاً</div>;
 
   return (
-    <Layout>
-      <div className="container mx-auto px-4 py-8 max-w-5xl">
+    <>
+      <div className="container mx-auto px-0 py-0 max-w-5xl">
         <div className="mb-8">
           <h1 className="text-4xl font-black text-primary mb-2" data-testid="text-loyalty-title">نقاط الولاء</h1>
           <p className="text-muted-foreground">اربحي نقاط من كل تفاعل وحوّليها لرصيد أو خصومات</p>
@@ -148,6 +152,6 @@ export default function Loyalty() {
           </DialogContent>
         </Dialog>
       </div>
-    </Layout>
+    </>
   );
 }

@@ -22,8 +22,14 @@ import {
   ArrowUpRight, 
   ArrowDownRight,
   Clock,
-  Sparkles
+  Sparkles,
+  Star,
+  Users,
+  PiggyBank
 } from "lucide-react";
+import { InvestmentsBody } from "./Investments";
+import { LoyaltyBody } from "./Loyalty";
+import { ReferralsBody } from "./Referrals";
 
 export default function Dashboard() {
   const [location, setLocation] = useLocation();
@@ -54,6 +60,15 @@ export default function Dashboard() {
             <TabsTrigger value="my-listings" className="rounded-lg px-6 py-2.5 whitespace-nowrap data-[state=active]:shadow-sm">معروضاتي</TabsTrigger>
             <TabsTrigger value="matches" className="rounded-lg px-6 py-2.5 whitespace-nowrap data-[state=active]:shadow-sm flex items-center gap-1">
               مختارات لكِ <Sparkles className="w-3 h-3 text-primary" />
+            </TabsTrigger>
+            <TabsTrigger value="investments" className="rounded-lg px-6 py-2.5 whitespace-nowrap data-[state=active]:shadow-sm flex items-center gap-1">
+              <PiggyBank className="w-3.5 h-3.5" /> الاستثمار
+            </TabsTrigger>
+            <TabsTrigger value="loyalty" className="rounded-lg px-6 py-2.5 whitespace-nowrap data-[state=active]:shadow-sm flex items-center gap-1">
+              <Star className="w-3.5 h-3.5" /> الولاء
+            </TabsTrigger>
+            <TabsTrigger value="referrals" className="rounded-lg px-6 py-2.5 whitespace-nowrap data-[state=active]:shadow-sm flex items-center gap-1">
+              <Users className="w-3.5 h-3.5" /> الإحالات
             </TabsTrigger>
           </TabsList>
 
@@ -354,6 +369,18 @@ export default function Dashboard() {
                 ))
               ) : null}
             </div>
+          </TabsContent>
+
+          <TabsContent value="investments" className="space-y-6 animate-in fade-in duration-500">
+            <InvestmentsBody />
+          </TabsContent>
+
+          <TabsContent value="loyalty" className="space-y-6 animate-in fade-in duration-500">
+            <LoyaltyBody />
+          </TabsContent>
+
+          <TabsContent value="referrals" className="space-y-6 animate-in fade-in duration-500">
+            <ReferralsBody />
           </TabsContent>
         </Tabs>
       </div>

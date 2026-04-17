@@ -17,6 +17,10 @@ const riskColor: Record<string, string> = {
 };
 
 export default function Investments() {
+  return <Layout><InvestmentsBody /></Layout>;
+}
+
+export function InvestmentsBody() {
   const { data: portfolios = [], isLoading } = useListPortfolios({ query: { queryKey: ["/api/portfolios"] } });
   const { data: investments = [] } = useGetMyInvestments({ query: { queryKey: ["/api/investments"] } });
   const [selected, setSelected] = useState<typeof portfolios[number] | null>(null);
@@ -51,8 +55,8 @@ export default function Investments() {
   }
 
   return (
-    <Layout>
-      <div className="container mx-auto px-4 py-8 max-w-6xl">
+    <>
+      <div className="container mx-auto px-0 py-0 max-w-6xl">
         <div className="mb-8">
           <h1 className="text-4xl font-black text-primary mb-2" data-testid="text-investments-title">محافظ الاستثمار</h1>
           <p className="text-muted-foreground">استثمري في نمو منصة StyleLoop واحصلي على عوائد ربحية</p>
@@ -194,6 +198,6 @@ export default function Investments() {
           </DialogContent>
         </Dialog>
       </div>
-    </Layout>
+    </>
   );
 }
