@@ -20,6 +20,9 @@ export function Navbar() {
     { name: "الرئيسية", href: "/" },
     { name: "المتجر", href: "/products" },
     { name: "بيع ملابسك", href: "/sell" },
+    { name: "الاستثمار", href: "/investments" },
+    { name: "نقاط الولاء", href: "/loyalty" },
+    { name: "الإحالات", href: "/referrals" },
   ];
 
   return (

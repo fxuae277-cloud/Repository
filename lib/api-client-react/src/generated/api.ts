@@ -20,20 +20,26 @@ import type {
   ActivityItem,
   AddToCartBody,
   Cart,
+  ConvertPointsBody,
   CreateListingBody,
   CreateProductBody,
   CreateTryOnBody,
   DashboardStats,
   HealthStatus,
+  InvestBody,
   ListProductsParams,
   Listing,
+  LoyaltyInfo,
   Measurements,
+  Portfolio,
   Product,
+  ReferralInfo,
   SizeMatch,
   Transaction,
   TryOnSession,
   UpdateListingBody,
   UpdateMeasurementsBody,
+  UserInvestment,
   Wallet,
 } from "./api.schemas";
 
@@ -1884,6 +1890,479 @@ export function useGetSizeMatches<
   request?: SecondParameter<typeof customFetch>;
 }): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getGetSizeMatchesQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary List investment portfolios
+ */
+export const getListPortfoliosUrl = () => {
+  return `/api/portfolios`;
+};
+
+export const listPortfolios = async (
+  options?: RequestInit,
+): Promise<Portfolio[]> => {
+  return customFetch<Portfolio[]>(getListPortfoliosUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getListPortfoliosQueryKey = () => {
+  return [`/api/portfolios`] as const;
+};
+
+export const getListPortfoliosQueryOptions = <
+  TData = Awaited<ReturnType<typeof listPortfolios>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listPortfolios>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getListPortfoliosQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof listPortfolios>>> = ({
+    signal,
+  }) => listPortfolios({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof listPortfolios>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type ListPortfoliosQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listPortfolios>>
+>;
+export type ListPortfoliosQueryError = ErrorType<unknown>;
+
+/**
+ * @summary List investment portfolios
+ */
+
+export function useListPortfolios<
+  TData = Awaited<ReturnType<typeof listPortfolios>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listPortfolios>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getListPortfoliosQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Invest in a portfolio
+ */
+export const getInvestInPortfolioUrl = (id: string) => {
+  return `/api/portfolios/${id}/invest`;
+};
+
+export const investInPortfolio = async (
+  id: string,
+  investBody: InvestBody,
+  options?: RequestInit,
+): Promise<UserInvestment> => {
+  return customFetch<UserInvestment>(getInvestInPortfolioUrl(id), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(investBody),
+  });
+};
+
+export const getInvestInPortfolioMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof investInPortfolio>>,
+    TError,
+    { id: string; data: BodyType<InvestBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof investInPortfolio>>,
+  TError,
+  { id: string; data: BodyType<InvestBody> },
+  TContext
+> => {
+  const mutationKey = ["investInPortfolio"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof investInPortfolio>>,
+    { id: string; data: BodyType<InvestBody> }
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return investInPortfolio(id, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type InvestInPortfolioMutationResult = NonNullable<
+  Awaited<ReturnType<typeof investInPortfolio>>
+>;
+export type InvestInPortfolioMutationBody = BodyType<InvestBody>;
+export type InvestInPortfolioMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Invest in a portfolio
+ */
+export const useInvestInPortfolio = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof investInPortfolio>>,
+    TError,
+    { id: string; data: BodyType<InvestBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof investInPortfolio>>,
+  TError,
+  { id: string; data: BodyType<InvestBody> },
+  TContext
+> => {
+  return useMutation(getInvestInPortfolioMutationOptions(options));
+};
+
+/**
+ * @summary Get current user's investments
+ */
+export const getGetMyInvestmentsUrl = () => {
+  return `/api/investments`;
+};
+
+export const getMyInvestments = async (
+  options?: RequestInit,
+): Promise<UserInvestment[]> => {
+  return customFetch<UserInvestment[]>(getGetMyInvestmentsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetMyInvestmentsQueryKey = () => {
+  return [`/api/investments`] as const;
+};
+
+export const getGetMyInvestmentsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getMyInvestments>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getMyInvestments>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetMyInvestmentsQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getMyInvestments>>
+  > = ({ signal }) => getMyInvestments({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getMyInvestments>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetMyInvestmentsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getMyInvestments>>
+>;
+export type GetMyInvestmentsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get current user's investments
+ */
+
+export function useGetMyInvestments<
+  TData = Awaited<ReturnType<typeof getMyInvestments>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getMyInvestments>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetMyInvestmentsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Get loyalty info (points, level, history)
+ */
+export const getGetLoyaltyUrl = () => {
+  return `/api/loyalty`;
+};
+
+export const getLoyalty = async (
+  options?: RequestInit,
+): Promise<LoyaltyInfo> => {
+  return customFetch<LoyaltyInfo>(getGetLoyaltyUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetLoyaltyQueryKey = () => {
+  return [`/api/loyalty`] as const;
+};
+
+export const getGetLoyaltyQueryOptions = <
+  TData = Awaited<ReturnType<typeof getLoyalty>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getLoyalty>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetLoyaltyQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getLoyalty>>> = ({
+    signal,
+  }) => getLoyalty({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getLoyalty>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetLoyaltyQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getLoyalty>>
+>;
+export type GetLoyaltyQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get loyalty info (points, level, history)
+ */
+
+export function useGetLoyalty<
+  TData = Awaited<ReturnType<typeof getLoyalty>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getLoyalty>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetLoyaltyQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Convert loyalty points to cash balance
+ */
+export const getConvertPointsToCashUrl = () => {
+  return `/api/loyalty/convert`;
+};
+
+export const convertPointsToCash = async (
+  convertPointsBody: ConvertPointsBody,
+  options?: RequestInit,
+): Promise<LoyaltyInfo> => {
+  return customFetch<LoyaltyInfo>(getConvertPointsToCashUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(convertPointsBody),
+  });
+};
+
+export const getConvertPointsToCashMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof convertPointsToCash>>,
+    TError,
+    { data: BodyType<ConvertPointsBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof convertPointsToCash>>,
+  TError,
+  { data: BodyType<ConvertPointsBody> },
+  TContext
+> => {
+  const mutationKey = ["convertPointsToCash"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof convertPointsToCash>>,
+    { data: BodyType<ConvertPointsBody> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return convertPointsToCash(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type ConvertPointsToCashMutationResult = NonNullable<
+  Awaited<ReturnType<typeof convertPointsToCash>>
+>;
+export type ConvertPointsToCashMutationBody = BodyType<ConvertPointsBody>;
+export type ConvertPointsToCashMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Convert loyalty points to cash balance
+ */
+export const useConvertPointsToCash = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof convertPointsToCash>>,
+    TError,
+    { data: BodyType<ConvertPointsBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof convertPointsToCash>>,
+  TError,
+  { data: BodyType<ConvertPointsBody> },
+  TContext
+> => {
+  return useMutation(getConvertPointsToCashMutationOptions(options));
+};
+
+/**
+ * @summary Get user referral info and history
+ */
+export const getGetReferralsUrl = () => {
+  return `/api/referrals`;
+};
+
+export const getReferrals = async (
+  options?: RequestInit,
+): Promise<ReferralInfo> => {
+  return customFetch<ReferralInfo>(getGetReferralsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetReferralsQueryKey = () => {
+  return [`/api/referrals`] as const;
+};
+
+export const getGetReferralsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getReferrals>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getReferrals>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetReferralsQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getReferrals>>> = ({
+    signal,
+  }) => getReferrals({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getReferrals>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetReferralsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getReferrals>>
+>;
+export type GetReferralsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get user referral info and history
+ */
+
+export function useGetReferrals<
+  TData = Awaited<ReturnType<typeof getReferrals>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getReferrals>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetReferralsQueryOptions(options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

@@ -420,3 +420,172 @@ export const GetSizeMatchesResponseItem = zod.object({
   note: zod.string().nullish(),
 });
 export const GetSizeMatchesResponse = zod.array(GetSizeMatchesResponseItem);
+
+/**
+ * @summary List investment portfolios
+ */
+export const ListPortfoliosResponseItem = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  nameEn: zod.string(),
+  icon: zod.string(),
+  color: zod.string(),
+  targetAudience: zod.string(),
+  description: zod.string(),
+  expectedReturnMin: zod.number(),
+  expectedReturnMax: zod.number(),
+  returnUnit: zod.string(),
+  minInvestment: zod.number(),
+  maxInvestment: zod.number(),
+  lockPeriodDays: zod.number(),
+  riskLevel: zod.string(),
+  riskLevelAr: zod.string(),
+  maxContributors: zod.number(),
+  currentContributors: zod.number(),
+  isActive: zod.boolean(),
+});
+export const ListPortfoliosResponse = zod.array(ListPortfoliosResponseItem);
+
+/**
+ * @summary Invest in a portfolio
+ */
+export const InvestInPortfolioParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const InvestInPortfolioBody = zod.object({
+  amount: zod.number(),
+});
+
+/**
+ * @summary Get current user's investments
+ */
+export const GetMyInvestmentsResponseItem = zod.object({
+  id: zod.number(),
+  portfolioId: zod.string(),
+  portfolioName: zod.string(),
+  portfolioIcon: zod.string(),
+  portfolioColor: zod.string(),
+  amountInvested: zod.number(),
+  currentValue: zod.number(),
+  expectedReturn: zod.number(),
+  status: zod.string(),
+  investedAt: zod.string(),
+  maturesAt: zod.string().nullish(),
+});
+export const GetMyInvestmentsResponse = zod.array(GetMyInvestmentsResponseItem);
+
+/**
+ * @summary Get loyalty info (points, level, history)
+ */
+export const GetLoyaltyResponse = zod.object({
+  points: zod.number(),
+  level: zod.object({
+    id: zod.string(),
+    name: zod.string(),
+    icon: zod.string(),
+    minPoints: zod.number(),
+    maxPoints: zod.number().nullish(),
+  }),
+  nextLevel: zod
+    .union([
+      zod.object({
+        id: zod.string(),
+        name: zod.string(),
+        icon: zod.string(),
+        minPoints: zod.number(),
+        maxPoints: zod.number().nullish(),
+      }),
+      zod.null(),
+    ])
+    .optional(),
+  progressToNext: zod.number(),
+  history: zod.array(
+    zod.object({
+      id: zod.number(),
+      action: zod.string(),
+      actionAr: zod.string(),
+      points: zod.number(),
+      direction: zod.string(),
+      createdAt: zod.string(),
+    }),
+  ),
+  levels: zod.array(
+    zod.object({
+      id: zod.string(),
+      name: zod.string(),
+      icon: zod.string(),
+      minPoints: zod.number(),
+      maxPoints: zod.number().nullish(),
+    }),
+  ),
+});
+
+/**
+ * @summary Convert loyalty points to cash balance
+ */
+export const ConvertPointsToCashBody = zod.object({
+  points: zod.number(),
+});
+
+export const ConvertPointsToCashResponse = zod.object({
+  points: zod.number(),
+  level: zod.object({
+    id: zod.string(),
+    name: zod.string(),
+    icon: zod.string(),
+    minPoints: zod.number(),
+    maxPoints: zod.number().nullish(),
+  }),
+  nextLevel: zod
+    .union([
+      zod.object({
+        id: zod.string(),
+        name: zod.string(),
+        icon: zod.string(),
+        minPoints: zod.number(),
+        maxPoints: zod.number().nullish(),
+      }),
+      zod.null(),
+    ])
+    .optional(),
+  progressToNext: zod.number(),
+  history: zod.array(
+    zod.object({
+      id: zod.number(),
+      action: zod.string(),
+      actionAr: zod.string(),
+      points: zod.number(),
+      direction: zod.string(),
+      createdAt: zod.string(),
+    }),
+  ),
+  levels: zod.array(
+    zod.object({
+      id: zod.string(),
+      name: zod.string(),
+      icon: zod.string(),
+      minPoints: zod.number(),
+      maxPoints: zod.number().nullish(),
+    }),
+  ),
+});
+
+/**
+ * @summary Get user referral info and history
+ */
+export const GetReferralsResponse = zod.object({
+  code: zod.string(),
+  link: zod.string(),
+  totalReferrals: zod.number(),
+  totalPointsEarned: zod.number(),
+  history: zod.array(
+    zod.object({
+      id: zod.number(),
+      referredName: zod.string(),
+      status: zod.string(),
+      pointsAwarded: zod.number(),
+      createdAt: zod.string(),
+    }),
+  ),
+});

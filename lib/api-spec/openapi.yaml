@@ -422,6 +422,106 @@ paths:
                 items:
                   $ref: "#/components/schemas/SizeMatch"
 
+  /portfolios:
+    get:
+      operationId: listPortfolios
+      tags: [investments]
+      summary: List investment portfolios
+      responses:
+        "200":
+          description: Portfolios list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Portfolio"
+
+  /portfolios/{id}/invest:
+    post:
+      operationId: investInPortfolio
+      tags: [investments]
+      summary: Invest in a portfolio
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InvestBody"
+      responses:
+        "201":
+          description: Investment created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserInvestment"
+
+  /investments:
+    get:
+      operationId: getMyInvestments
+      tags: [investments]
+      summary: Get current user's investments
+      responses:
+        "200":
+          description: User investments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserInvestment"
+
+  /loyalty:
+    get:
+      operationId: getLoyalty
+      tags: [loyalty]
+      summary: Get loyalty info (points, level, history)
+      responses:
+        "200":
+          description: Loyalty info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoyaltyInfo"
+
+  /loyalty/convert:
+    post:
+      operationId: convertPointsToCash
+      tags: [loyalty]
+      summary: Convert loyalty points to cash balance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConvertPointsBody"
+      responses:
+        "200":
+          description: Conversion result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoyaltyInfo"
+
+  /referrals:
+    get:
+      operationId: getReferrals
+      tags: [referrals]
+      summary: Get user referral info and history
+      responses:
+        "200":
+          description: Referral info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReferralInfo"
+
 components:
   schemas:
     HealthStatus:
@@ -851,3 +951,227 @@ components:
         - size
         - matchPercent
         - imageUrl
+
+    Portfolio:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        nameEn:
+          type: string
+        icon:
+          type: string
+        color:
+          type: string
+        targetAudience:
+          type: string
+        description:
+          type: string
+        expectedReturnMin:
+          type: integer
+        expectedReturnMax:
+          type: integer
+        returnUnit:
+          type: string
+        minInvestment:
+          type: number
+        maxInvestment:
+          type: number
+        lockPeriodDays:
+          type: integer
+        riskLevel:
+          type: string
+        riskLevelAr:
+          type: string
+        maxContributors:
+          type: integer
+        currentContributors:
+          type: integer
+        isActive:
+          type: boolean
+      required:
+        - id
+        - name
+        - nameEn
+        - icon
+        - color
+        - targetAudience
+        - description
+        - expectedReturnMin
+        - expectedReturnMax
+        - returnUnit
+        - minInvestment
+        - maxInvestment
+        - lockPeriodDays
+        - riskLevel
+        - riskLevelAr
+        - maxContributors
+        - currentContributors
+        - isActive
+
+    UserInvestment:
+      type: object
+      properties:
+        id:
+          type: integer
+        portfolioId:
+          type: string
+        portfolioName:
+          type: string
+        portfolioIcon:
+          type: string
+        portfolioColor:
+          type: string
+        amountInvested:
+          type: number
+        currentValue:
+          type: number
+        expectedReturn:
+          type: integer
+        status:
+          type: string
+        investedAt:
+          type: string
+        maturesAt:
+          type: ["string", "null"]
+      required:
+        - id
+        - portfolioId
+        - portfolioName
+        - portfolioIcon
+        - portfolioColor
+        - amountInvested
+        - currentValue
+        - expectedReturn
+        - status
+        - investedAt
+
+    InvestBody:
+      type: object
+      properties:
+        amount:
+          type: number
+      required:
+        - amount
+
+    LoyaltyTransaction:
+      type: object
+      properties:
+        id:
+          type: integer
+        action:
+          type: string
+        actionAr:
+          type: string
+        points:
+          type: integer
+        direction:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - action
+        - actionAr
+        - points
+        - direction
+        - createdAt
+
+    LoyaltyLevel:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        icon:
+          type: string
+        minPoints:
+          type: integer
+        maxPoints:
+          type: ["integer", "null"]
+      required:
+        - id
+        - name
+        - icon
+        - minPoints
+
+    LoyaltyInfo:
+      type: object
+      properties:
+        points:
+          type: integer
+        level:
+          $ref: "#/components/schemas/LoyaltyLevel"
+        nextLevel:
+          oneOf:
+            - $ref: "#/components/schemas/LoyaltyLevel"
+            - type: "null"
+        progressToNext:
+          type: integer
+        history:
+          type: array
+          items:
+            $ref: "#/components/schemas/LoyaltyTransaction"
+        levels:
+          type: array
+          items:
+            $ref: "#/components/schemas/LoyaltyLevel"
+      required:
+        - points
+        - level
+        - progressToNext
+        - history
+        - levels
+
+    ConvertPointsBody:
+      type: object
+      properties:
+        points:
+          type: integer
+      required:
+        - points
+
+    ReferralEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        referredName:
+          type: string
+        status:
+          type: string
+        pointsAwarded:
+          type: integer
+        createdAt:
+          type: string
+      required:
+        - id
+        - referredName
+        - status
+        - pointsAwarded
+        - createdAt
+
+    ReferralInfo:
+      type: object
+      properties:
+        code:
+          type: string
+        link:
+          type: string
+        totalReferrals:
+          type: integer
+        totalPointsEarned:
+          type: integer
+        history:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReferralEntry"
+      required:
+        - code
+        - link
+        - totalReferrals
+        - totalPointsEarned
+        - history

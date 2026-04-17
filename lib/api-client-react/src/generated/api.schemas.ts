@@ -274,6 +274,93 @@ export interface SizeMatch {
   note?: string | null;
 }
 
+export interface Portfolio {
+  id: string;
+  name: string;
+  nameEn: string;
+  icon: string;
+  color: string;
+  targetAudience: string;
+  description: string;
+  expectedReturnMin: number;
+  expectedReturnMax: number;
+  returnUnit: string;
+  minInvestment: number;
+  maxInvestment: number;
+  lockPeriodDays: number;
+  riskLevel: string;
+  riskLevelAr: string;
+  maxContributors: number;
+  currentContributors: number;
+  isActive: boolean;
+}
+
+export interface UserInvestment {
+  id: number;
+  portfolioId: string;
+  portfolioName: string;
+  portfolioIcon: string;
+  portfolioColor: string;
+  amountInvested: number;
+  currentValue: number;
+  expectedReturn: number;
+  status: string;
+  investedAt: string;
+  /** @nullable */
+  maturesAt?: string | null;
+}
+
+export interface InvestBody {
+  amount: number;
+}
+
+export interface LoyaltyTransaction {
+  id: number;
+  action: string;
+  actionAr: string;
+  points: number;
+  direction: string;
+  createdAt: string;
+}
+
+export interface LoyaltyLevel {
+  id: string;
+  name: string;
+  icon: string;
+  minPoints: number;
+  /** @nullable */
+  maxPoints?: number | null;
+}
+
+export interface LoyaltyInfo {
+  points: number;
+  level: LoyaltyLevel;
+  nextLevel?: LoyaltyLevel | null;
+  progressToNext: number;
+  history: LoyaltyTransaction[];
+  levels: LoyaltyLevel[];
+}
+
+export interface ConvertPointsBody {
+  points: number;
+}
+
+export interface ReferralEntry {
+  id: number;
+  referredName: string;
+  status: string;
+  pointsAwarded: number;
+  createdAt: string;
+}
+
+export interface ReferralInfo {
+  code: string;
+  link: string;
+  totalReferrals: number;
+  totalPointsEarned: number;
+  history: ReferralEntry[];
+}
+
 export type ListProductsParams = {
   /**
    * @nullable

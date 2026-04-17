@@ -9,6 +9,9 @@ import Register from "@/pages/Register";
 import Sell from "@/pages/Sell";
 import Dashboard from "@/pages/Dashboard";
 import Cart from "@/pages/Cart";
+import Investments from "@/pages/Investments";
+import Loyalty from "@/pages/Loyalty";
+import Referrals from "@/pages/Referrals";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -23,6 +26,9 @@ function Router() {
       <Route path="/sell" component={Sell} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/cart" component={Cart} />
+      <Route path="/investments" component={Investments} />
+      <Route path="/loyalty" component={Loyalty} />
+      <Route path="/referrals" component={Referrals} />
       <Route component={NotFound} />
     </Switch>
   );

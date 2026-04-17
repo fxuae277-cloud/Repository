@@ -7,6 +7,9 @@ import walletRouter from "./wallet";
 import listingsRouter from "./listings";
 import cartRouter from "./cart";
 import dashboardRouter from "./dashboard";
+import investmentsRouter from "./investments";
+import loyaltyRouter from "./loyalty";
+import referralsRouter from "./referrals";
 
 const router: IRouter = Router();
 
@@ -18,5 +21,8 @@ router.use(walletRouter);
 router.use(listingsRouter);
 router.use(cartRouter);
 router.use(dashboardRouter);
+router.use(investmentsRouter);
+router.use(loyaltyRouter);
+router.use(referralsRouter);
 
 export default router;
